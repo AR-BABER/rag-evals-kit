@@ -1,0 +1,72 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: lint + test + eval (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: uv sync --extra dev --python ${{ matrix.python-version }}
+
+      - name: Lint (ruff)
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Tests + coverage gate (>=90% over the package)
+        run: >
+          uv run pytest
+          --cov=ragkit
+          --cov-report=term-missing --cov-fail-under=90
+
+      - name: RAG eval gate (recall@5/MRR/nDCG@5 >= 0.80, groundedness >= 0.90, abstention == 1.0)
+        run: uv run ragkit eval
+
+      - name: CLI smoke test (offline)
+        run: >
+          uv run python -c "from ragkit.pipeline import RagPipeline;
+          a = RagPipeline.from_demo().query('How are passwords stored by Northwind Labs?').answer;
+          assert 'salted hashes' in a.text, a.text;
+          b = RagPipeline.from_demo().query('What is the price of the Enterprise plan?').answer;
+          assert b.abstained, b.text;
+          print('cli smoke ok')"
+
+      - name: Build wheel (data files included)
+        run: |
+          uv build
+          uv run python -c "import zipfile, glob; z = zipfile.ZipFile(glob.glob('dist/*.whl')[0]); names = z.namelist(); assert 'ragkit/data/corpus.json' in names and 'ragkit/data/qa.json' in names, names; print('wheel data ok')"
+
+  secret-scan:
+    name: secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"

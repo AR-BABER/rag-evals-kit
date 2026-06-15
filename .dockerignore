@@ -1,0 +1,17 @@
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.git/
+.github/
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example

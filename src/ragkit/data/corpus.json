@@ -1,0 +1,42 @@
+{
+  "corpus_id": "aurora-notes-synthetic-2026",
+  "note": "SYNTHETIC corpus written for demo/testing only. It documents a FICTIONAL product, 'Aurora Notes', and a fictional company, 'Northwind Labs'. Nothing here describes any real product, company, or person. It exists so the demo, the tests, and CI run deterministically offline. Facts are referenced by the QA labels in evals/qa.json (and the packaged copy) to grade retrieval and grounding.",
+  "documents": [
+    {
+      "doc_id": "billing",
+      "title": "Aurora Notes Billing and Plans",
+      "source": "synthetic/handbook/billing.md",
+      "text": "Aurora Notes is offered on three subscription plans. The Free plan includes up to two notebooks and one gigabyte of storage at no cost. The Pro plan costs twelve dollars per user each month when billed monthly, and ten dollars per user each month when billed annually. The Pro plan raises storage to one hundred gigabytes per user and removes the notebook limit. The Team plan costs twenty dollars per user each month and adds shared workspaces, an audit log, and priority email support. Billing is handled by an external payment processor and Northwind Labs never stores raw card numbers on its own servers. Customers can switch between monthly and annual billing at any time, and downgrades take effect at the end of the current billing period. A fourteen day money back guarantee applies to the first payment on any paid plan. Annual plans renew automatically unless cancelled at least one day before the renewal date. Nonprofit organisations receive a thirty percent discount on the Team plan after their status is verified."
+    },
+    {
+      "doc_id": "sync",
+      "title": "How Sync and Offline Mode Work",
+      "source": "synthetic/handbook/sync.md",
+      "text": "Aurora Notes keeps every device up to date using a sync engine that runs in the background. When you edit a note offline, the change is stored in a local queue and uploaded the next time the device reconnects. If the same note was edited on two devices while one was offline, Aurora Notes performs a three way merge using the last common version as the base. When two edits touch the same paragraph and cannot be merged automatically, the app keeps both versions and marks the note with a conflict badge so you can choose which to keep. Sync uses end to end encryption on the Team plan, which means Northwind Labs cannot read the contents of encrypted notebooks. The sync engine retries failed uploads with exponential backoff, starting at two seconds and capping at five minutes. A full resync can be triggered from the settings screen if a device appears stuck. Attachments larger than fifty megabytes are uploaded separately from text so that a large file never blocks a quick text edit from syncing."
+    },
+    {
+      "doc_id": "search",
+      "title": "Search and Organisation",
+      "source": "synthetic/handbook/search.md",
+      "text": "Search in Aurora Notes is powered by a local full text index that updates as you type. The index covers note titles, body text, and the names of attachments, but it does not read the contents of image or PDF attachments unless optical character recognition has been enabled in settings. You can narrow a search with filters such as notebook, tag, and date range. Saved searches let you pin a frequently used query to the sidebar. Tags are flat rather than nested, and a single note may carry up to fifty tags. The sidebar groups notebooks into stacks, and a note can live in exactly one notebook at a time but can be linked from many others. Sorting options include most recently edited, most recently created, and alphabetical by title. Search results highlight the matching terms and show a short snippet of surrounding text so you can judge relevance before opening a note."
+    },
+    {
+      "doc_id": "export",
+      "title": "Importing and Exporting Notes",
+      "source": "synthetic/handbook/export.md",
+      "text": "Aurora Notes can import from plain text, Markdown, and a single zipped archive produced by the older Aurora Classic app. During import, folder structure is preserved and each imported folder becomes a notebook. Exporting is available on every plan, including the Free plan, because Northwind Labs treats data portability as a baseline right rather than a paid feature. You can export a single note, a whole notebook, or your entire account. Supported export formats are Markdown, HTML, and PDF. A full account export is delivered as a downloadable archive and may take up to an hour to prepare for very large accounts. Exported Markdown keeps tags as a comment line at the top of each file so that re importing them later restores the tags. Image attachments are exported into a folder named assets next to the notes that reference them."
+    },
+    {
+      "doc_id": "security",
+      "title": "Security and Account Protection",
+      "source": "synthetic/handbook/security.md",
+      "text": "Northwind Labs protects Aurora Notes accounts with several layers. Passwords are stored only as salted hashes using a memory hard hashing function, never as plain text. Two factor authentication is available to every user and can use either a time based one time code from an authenticator app or a hardware security key. If two factor authentication is enabled, recovery codes are generated once at setup and should be stored somewhere safe because they are the only way back into a locked account. Sessions expire after thirty days of inactivity, and a user can review and revoke active sessions from the security settings page. Data is encrypted at rest on the servers, and all network traffic uses transport layer security. The Team plan additionally offers end to end encryption for selected notebooks, which trades server side search inside those notebooks for stronger privacy. Northwind Labs publishes a security contact address for responsible disclosure of vulnerabilities."
+    },
+    {
+      "doc_id": "collab",
+      "title": "Sharing and Collaboration",
+      "source": "synthetic/handbook/collab.md",
+      "text": "Sharing in Aurora Notes works at the level of a single note or a whole notebook. When you share a note, you choose one of three roles for the recipient. A viewer can read the note but cannot change it. A commenter can read the note and leave comments in the margin but cannot edit the body. An editor can change the body, add attachments, and invite further collaborators if the owner allows it. Shared workspaces are a Team plan feature and let a group of people own a set of notebooks together rather than relying on one person. Comments support mentions, and mentioning a collaborator sends them a notification. The activity panel shows who changed what and when, and on the Team plan this history is retained for one year. Public share links can be created for read only access, and a link can be set to expire on a chosen date or be revoked at any time."
+    }
+  ]
+}

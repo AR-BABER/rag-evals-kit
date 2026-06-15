@@ -1,0 +1,28 @@
+# rag-evals-kit (ragkit)
+
+> A production-RAG starter kit with a real eval harness. Pipeline: corpus loader -> chunker ->
+> hybrid retrieval (BM25 + dense vector, score-fused) -> reranker -> a generator with an
+> anti-hallucination grounding gate that abstains ("I don't know") when the retrieved context
+> does not support an answer. Runs fully offline and deterministically by default; real
+> embedders/LLMs are bring-your-own-key.
+
+ragkit measures the two things that decide whether a RAG system is usable: retrieval quality
+(recall@k, MRR, nDCG@k against labeled relevant chunks) and answer behaviour (groundedness, and
+abstention correctness on deliberately unanswerable questions — a negative control). A
+`ragkit eval` command grades the pipeline over a labeled QA set and exits non-zero below a CI
+gate, so quality regressions are caught automatically. Every metric is a pure, unit-tested
+function with a hand-computed golden test, and the bundled corpus and labels are synthetic, so
+every published number is reproducible without API keys.
+
+Author: Abdul Rehman Baber — AI Engineer (production RAG, retrieval, agents & evals).
+
+## Docs
+- [README](README.md): overview, quickstart, pipeline diagram, eval results, honesty notes.
+- [SPECS](SPECS.md): the build contract — scope, domain model, metric definitions, acceptance.
+- [Architecture decisions](docs/ADR.md): why offline-first, why RRF, why a grounding gate.
+
+## Key concepts
+- Hybrid retrieval: lexical BM25 + dense cosine, fused by Reciprocal Rank Fusion.
+- Grounding gate / abstention: IDF-weighted coverage decides when to say "I don't know".
+- Eval-as-CI-gate: recall@k / MRR / nDCG@k + groundedness + abstention, gated on every push.
+- Offline-first & deterministic: a hashing embedder + extractive generator, no key required.

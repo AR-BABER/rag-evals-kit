@@ -1,0 +1,152 @@
+{
+  "qa_id": "aurora-notes-qa-synthetic-2026",
+  "note": "SYNTHETIC labeled QA set over the fictional 'Aurora Notes' corpus (src/ragkit/data/corpus.json). Each item has a question, a human gold answer, the set of gold-relevant chunk ids, and an 'answerable' flag. Items with answerable=false are deliberately UNANSWERABLE from the corpus (negative controls) and the system is expected to abstain ('I don't know'). These grade retrieval (recall@k, MRR, nDCG@k), answer groundedness, and abstention correctness. The packaged copy at src/ragkit/data/qa.json must match this file (a test enforces it).",
+  "items": [
+    {
+      "qid": "billing-pro-annual",
+      "question": "How much does the Pro plan cost per user when billed annually?",
+      "answer": "Ten dollars per user each month when billed annually.",
+      "answerable": true,
+      "relevant_chunk_ids": ["billing#0", "billing#1"]
+    },
+    {
+      "qid": "billing-free-includes",
+      "question": "What does the Free plan include at no cost?",
+      "answer": "Up to two notebooks and one gigabyte of storage.",
+      "answerable": true,
+      "relevant_chunk_ids": ["billing#0"]
+    },
+    {
+      "qid": "billing-money-back",
+      "question": "How long is the money back guarantee on a paid plan?",
+      "answer": "Fourteen days, applied to the first payment on any paid plan.",
+      "answerable": true,
+      "relevant_chunk_ids": ["billing#2", "billing#3"]
+    },
+    {
+      "qid": "billing-nonprofit",
+      "question": "What discount do nonprofit organisations receive on the Team plan?",
+      "answer": "A thirty percent discount, after their status is verified.",
+      "answerable": true,
+      "relevant_chunk_ids": ["billing#3"]
+    },
+    {
+      "qid": "sync-offline-two-devices",
+      "question": "What happens when the same note is edited offline on two devices?",
+      "answer": "Aurora Notes performs a three way merge using the last common version as the base.",
+      "answerable": true,
+      "relevant_chunk_ids": ["sync#0", "sync#1"]
+    },
+    {
+      "qid": "sync-retry-backoff",
+      "question": "How does the sync engine retry a failed upload?",
+      "answer": "With exponential backoff, starting at two seconds and capping at five minutes.",
+      "answerable": true,
+      "relevant_chunk_ids": ["sync#2"]
+    },
+    {
+      "qid": "search-ocr-attachments",
+      "question": "Does Aurora Notes search read the text inside image and PDF attachments?",
+      "answer": "No, not unless optical character recognition has been enabled in settings.",
+      "answerable": true,
+      "relevant_chunk_ids": ["search#0"]
+    },
+    {
+      "qid": "search-tag-limit",
+      "question": "How many tags can a single note carry?",
+      "answer": "Up to fifty tags.",
+      "answerable": true,
+      "relevant_chunk_ids": ["search#1", "search#2"]
+    },
+    {
+      "qid": "export-formats",
+      "question": "Which export formats does Aurora Notes support?",
+      "answer": "Markdown, HTML, and PDF.",
+      "answerable": true,
+      "relevant_chunk_ids": ["export#1"]
+    },
+    {
+      "qid": "security-password-storage",
+      "question": "How are passwords stored by Northwind Labs?",
+      "answer": "Only as salted hashes using a memory hard hashing function, never as plain text.",
+      "answerable": true,
+      "relevant_chunk_ids": ["security#0"]
+    },
+    {
+      "qid": "security-hardware-key",
+      "question": "Can I use a hardware security key for two factor authentication?",
+      "answer": "Yes, two factor authentication can use a hardware security key or a time based one time code.",
+      "answerable": true,
+      "relevant_chunk_ids": ["security#0", "security#1"]
+    },
+    {
+      "qid": "collab-commenter-role",
+      "question": "What can a commenter do with a shared note?",
+      "answer": "Read the note and leave comments in the margin, but not edit the body.",
+      "answerable": true,
+      "relevant_chunk_ids": ["collab#0", "collab#1"]
+    },
+    {
+      "qid": "collab-share-roles",
+      "question": "What roles can I assign when sharing a note?",
+      "answer": "Viewer, commenter, and editor.",
+      "answerable": true,
+      "relevant_chunk_ids": ["collab#0"]
+    },
+    {
+      "qid": "collab-public-link-expiry",
+      "question": "Can I create a public read only share link with an expiry date?",
+      "answer": "Yes, public read only links can be created and set to expire on a chosen date or be revoked at any time.",
+      "answerable": true,
+      "relevant_chunk_ids": ["collab#2", "collab#3"]
+    },
+    {
+      "qid": "unans-enterprise-price",
+      "question": "What is the price of the Enterprise plan?",
+      "answer": null,
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "unanswerable_reason": "The corpus describes Free, Pro, and Team plans only; there is no Enterprise plan."
+    },
+    {
+      "qid": "unans-slack",
+      "question": "How do I integrate Aurora Notes with Slack?",
+      "answer": null,
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "unanswerable_reason": "The corpus says nothing about Slack or third-party integrations."
+    },
+    {
+      "qid": "unans-ceo",
+      "question": "Who is the chief executive of Northwind Labs?",
+      "answer": null,
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "unanswerable_reason": "The corpus never names any person or company leadership."
+    },
+    {
+      "qid": "unans-phone-calls",
+      "question": "Can I make phone calls inside Aurora Notes?",
+      "answer": null,
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "unanswerable_reason": "Aurora Notes is a note-taking app; the corpus describes no calling feature."
+    },
+    {
+      "qid": "unans-backend-language",
+      "question": "What programming language is the Aurora Notes backend written in?",
+      "answer": null,
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "unanswerable_reason": "The corpus is end-user documentation and never discusses implementation language."
+    },
+    {
+      "qid": "unans-video-resolution",
+      "question": "What is the maximum video resolution Aurora Notes can record?",
+      "answer": null,
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "unanswerable_reason": "The corpus describes no video recording capability."
+    }
+  ]
+}
